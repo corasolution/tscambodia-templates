@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TS Cambodia · Bento</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;700&display=swap">
+<style>
+/* Layout: airy bento. Soft cool canvas, rounded tiles in a grid, royal blue + gold, bilingual EN/KH showcase. */
+:root{
+  --blue:#0b2f6b; --blue-2:#123f8f; --blue-tint:#e8eefb; --gold:#d9a521; --gold-tint:#fbf3dc;
+  --bg:#f5f7fb; --tile:#ffffff; --line:#e3e8f2;
+  --fg:#101a30; --muted:#5a6682; --on-dark:#ffffff; --on-dark-muted:#b7c4e3;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; --khmer:"Kantumruy Pro","Manrope",sans-serif;
+  --r:24px; --r-sm:14px;
+  --shadow:0 1px 2px rgba(16,26,48,.04),0 12px 32px -16px rgba(16,26,48,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.025em;text-wrap:balance;font-weight:800}
+p{margin:0}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:var(--blue-tint);padding:.35rem .75rem;border-radius:999px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:14px;font-weight:700;font-size:.92rem;border:1.5px solid transparent;transition:background .15s,color .15s,box-shadow .15s;cursor:pointer}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px -12px rgba(11,47,107,.6)}.btn-blue:hover{background:var(--blue-2)}
+.btn-gold{background:var(--gold);color:var(--fg)}.btn-gold:hover{filter:brightness(1.05)}
+.btn-soft{background:var(--tile);color:var(--blue);border-color:var(--line)}.btn-soft:hover{border-color:var(--blue)}
+.btn-ghost-light{border-color:rgba(255,255,255,.4);color:#fff}.btn-ghost-light:hover{background:#fff;color:var(--blue)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{padding-block:5rem}
+.sec-head{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:end;margin-bottom:2.5rem}
+.sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:1rem}
+.sec-head p{color:var(--muted);max-width:50ch;margin-top:.75rem}
+@media (max-width:800px){.sec-head{grid-template-columns:1fr}}
+.tile{background:var(--tile);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
+
+/* nav */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-block:.9rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav .bar{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:.55rem .6rem .55rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;letter-spacing:-.02em;color:var(--blue)}
+.brand .mark{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:.8rem;position:relative}
+.brand .mark::after{content:"";position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff}
+nav.menu{display:flex;gap:1.6rem;font-size:.9rem;font-weight:600;color:var(--muted)}
+nav.menu a:hover{color:var(--blue)}
+.nav-cta{display:flex;align-items:center;gap:.6rem;font-size:.85rem}
+.nav-cta .lang{font-weight:700;color:var(--muted);padding:.4rem .6rem}
+.nav-cta .btn{padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem}
+@media (max-width:960px){nav.menu{display:none}}
+
+/* bento hero */
+.hero{padding-block:2.5rem 4rem}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(120px,auto);gap:1rem}
+.b-head{grid-column:span 7;grid-row:span 2;padding:3rem;display:flex;flex-direction:column;justify-content:center}
+.b-head .pill{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:1.25rem}
+.b-head .pill i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.b-head h1{font-size:clamp(2.4rem,4.8vw,3.9rem);color:var(--blue)}
+.b-head h1 span{color:var(--gold)}
+.b-head p{color:var(--muted);font-size:1.08rem;max-width:46ch;margin-top:1.25rem}
+.b-head .ctas{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+.b-photo{grid-column:span 5;grid-row:span 2;overflow:hidden;position:relative;min-height:320px}
+.b-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.b-photo .cap{position:absolute;left:1.25rem;right:1.25rem;bottom:1.25rem;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:var(--r-sm);padding:.9rem 1.1rem;font-size:.85rem}
+.b-photo .cap b{display:block;color:var(--blue)}
+.b-stat{grid-column:span 2;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
+.b-stat .n{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.b-stat .n em{font-style:normal;color:var(--gold)}
+.b-stat .l{font-size:.82rem;font-weight:600;color:var(--muted)}
+.b-bi{grid-column:span 4;padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-content:start;position:relative}
+.b-bi .lbl{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.b-bi .en,.b-bi .kh{font-size:.88rem;line-height:1.55;color:var(--fg)}
+.b-bi .kh{font-family:var(--khmer);line-height:1.8}
+.b-bi .badge{position:absolute;top:-10px;right:1.25rem;background:var(--gold);color:var(--fg);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px}
+@media (max-width:960px){.b-head{grid-column:span 12;padding:2rem}.b-photo{grid-column:span 12;grid-row:span 1;min-height:260px}.b-stat{grid-column:span 6}.b-bi{grid-column:span 12}}
+@media (max-width:520px){.b-stat{grid-column:span 6}.b-bi{grid-template-columns:1fr}}
+
+/* trust */
+.trust{padding-block:0 1rem}
+.trust ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.trust li{display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600;color:var(--muted);background:var(--tile);border:1px solid var(--line);padding:.55rem 1rem;border-radius:999px}
+.trust li svg{width:16px;height:16px;color:var(--gold)}
+
+/* services */
+.services .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.svc{padding:1.75rem;display:flex;flex-direction:column;gap:.9rem;transition:transform .2s,box-shadow .2s;grid-column:span 2}
+.svc:nth-child(4),.svc:nth-child(5){grid-column:span 3}
+.svc:hover{transform:translateY(-4px);box-shadow:0 24px 44px -24px rgba(11,47,107,.35)}
+.svc .ico{width:46px;height:46px;border-radius:var(--r-sm);background:var(--blue-tint);color:var(--blue);display:grid;place-items:center}
+.svc .ico svg{width:22px;height:22px}
+.svc:nth-child(1) .ico{background:var(--blue);color:#fff}
+.svc h3{font-size:1.3rem}
+.svc p{color:var(--muted);font-size:.92rem}
+.svc .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.5rem}
+.svc .tags span{font-size:.72rem;font-weight:700;color:var(--blue);background:var(--blue-tint);padding:.3rem .6rem;border-radius:999px}
+@media (max-width:900px){.svc,.svc:nth-child(4),.svc:nth-child(5){grid-column:span 3}}
+@media (max-width:600px){.svc,.svc:nth-child(4),.svc:nth-child(5){grid-column:span 6}}
+
+/* why */
+.why{padding-top:0}
+.why .panel{background:var(--blue);color:#fff;border-radius:32px;padding:4rem;display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;position:relative;overflow:hidden}
+.why .panel::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 100% 0%,rgba(217,165,33,.25),transparent 60%);pointer-events:none}
+.why .panel>*{position:relative}
+.why .eyebrow{background:rgba(255,255,255,.12);color:#fff}
+.why h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:1rem}
+.why .intro{color:var(--on-dark-muted);margin-top:1rem;max-width:38ch}
+.why .intro+.btn{margin-top:2rem}
+.why .list{display:flex;flex-direction:column;gap:.9rem}
+.why .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);padding:1.35rem 1.5rem;display:grid;grid-template-columns:40px 1fr;gap:1rem}
+.why .item .ico{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--fg);display:grid;place-items:center}
+.why .item .ico svg{width:20px;height:20px}
+.why .item h3{font-size:1.1rem}
+.why .item p{color:var(--on-dark-muted);font-size:.9rem;margin-top:.35rem}
+@media (max-width:900px){.why .panel{grid-template-columns:1fr;padding:2.5rem}}
+
+/* process timeline */
+.process .line{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
+.process .line::before{content:"";position:absolute;left:5%;right:5%;top:22px;height:2px;background:var(--line);z-index:0}
+.step{position:relative;padding-top:0}
+.step .dot{width:46px;height:46px;border-radius:50%;background:var(--tile);border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:.9rem;margin-bottom:1.25rem;position:relative;z-index:1}
+.step:nth-child(4) .dot{background:var(--gold);border-color:var(--gold);color:var(--fg)}
+.step h3{font-size:1.1rem}
+.step p{color:var(--muted);font-size:.9rem;margin-top:.4rem}
+.step .t{display:inline-block;margin-top:.75rem;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:900px){.process .line{grid-template-columns:1fr 1fr}.process .line::before{display:none}}
+@media (max-width:520px){.process .line{grid-template-columns:1fr}}
+
+/* clients */
+.clients{padding-top:0}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.logos .tile{aspect-ratio:3/2;display:grid;place-items:center;padding:1.25rem;border-radius:18px}
+.logos img{max-height:60px;width:auto;max-width:100%;object-fit:contain}
+@media (max-width:900px){.logos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.logos{grid-template-columns:repeat(2,1fr)}}
+
+/* cta + contact */
+.cta{padding-top:0}
+.cta .box{border-radius:32px;background:var(--gold-tint);border:1px solid #f0e2b4;padding:3.5rem 4rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.cta h2{font-size:clamp(1.8rem,3.2vw,2.6rem);color:var(--blue)}
+.cta p{color:var(--muted);margin-top:.75rem;max-width:48ch}
+.cta .actions{display:flex;gap:.75rem;flex-wrap:wrap}
+@media (max-width:800px){.cta .box{grid-template-columns:1fr;padding:2.5rem}}
+.contact{padding-top:0}
+.contact .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:1rem}
+.contact .info{padding:2.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.contact .info h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-top:1rem}
+.contact .info p.i{color:var(--muted)}
+.contact .row{display:grid;grid-template-columns:40px 1fr;gap:1rem;font-size:.93rem}
+.contact .row .ico{width:40px;height:40px;border-radius:12px;background:var(--blue-tint);color:var(--blue);display:grid;place-items:center}
+.contact .row .ico svg{width:18px;height:18px}
+.contact .row b{display:block;font-weight:700}
+.contact .row span{color:var(--muted)}
+.form{padding:2.5rem}
+.form h3{font-size:1.15rem;margin-bottom:1.25rem}
+.form .r{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+.form label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.35rem}
+.form input,.form select,.form textarea{width:100%;font:inherit;font-size:.93rem;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}
+.form textarea{min-height:100px;resize:vertical}
+.form .full{margin-bottom:.9rem}
+.form .btn{width:100%;justify-content:center}
+.form .note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:.75rem}
+@media (max-width:900px){.contact .grid{grid-template-columns:1fr}.form .r{grid-template-columns:1fr}}
+
+footer{padding-block:2rem 2.5rem;font-size:.88rem;color:var(--muted)}
+footer .tile{padding:2.5rem}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+footer h4{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 1rem}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+footer a:hover{color:var(--blue)}
+footer .about{margin-top:1rem;max-width:34ch}
+footer .bottom{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem}
+@media (max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap"><div class="bar">
+  <a class="brand" href="#"><span class="mark">TS</span>TS Cambodia</a>
+  <nav class="menu"><a href="#services">Services</a><a href="#">Specializations</a><a href="#why">Why Us</a><a href="#">FAQ</a><a href="#">About</a><a href="#contact">Contact</a></nav>
+  <div class="nav-cta"><a class="lang" href="#">EN · ខ្មែរ</a><a class="btn btn-blue" href="#contact">Free quote</a></div>
+</div></div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="bento">
+    <div class="tile b-head">
+      <span class="pill"><i></i>One-stop language services · Phnom Penh · Since 2002</span>
+      <h1>Professional translation, <span>certified</span> and on time.</h1>
+      <p>Cost-effective, high-quality, customer-oriented and reliable for the long term. Native-speaker linguists who know your field, with a 24-hour rush option.</p>
+      <div class="ctas"><a class="btn btn-blue" href="#contact">Request a free quote</a><a class="btn btn-soft" href="#services">See how it works</a></div>
+    </div>
+    <div class="tile b-photo"><img src="assets/photos/translation.jpg" alt="Business professionals signing documents"><div class="cap"><b>Certified for official use</b>Accepted for visas, courts, universities and banks.</div></div>
+    <div class="tile b-stat"><div class="n">2002</div><div class="l">Established in Phnom Penh</div></div>
+    <div class="tile b-stat"><div class="n">24<em>+</em></div><div class="l">Language pairs</div></div>
+    <div class="tile b-stat"><div class="n">40<em>+</em></div><div class="l">Industry specializations</div></div>
+    <div class="tile b-stat"><div class="n">24<em>h</em></div><div class="l">Express turnaround</div></div>
+    <div class="tile b-bi">
+      <span class="badge">Sample</span>
+      <div><div class="lbl">English</div><p class="en">This is to certify that the attached document is a true and accurate translation of the original.</p></div>
+      <div><div class="lbl">ខ្មែរ</div><p class="kh">សូមបញ្ជាក់ថា ឯកសារភ្ជាប់នេះ គឺជាការបកប្រែដ៏ត្រឹមត្រូវ និងពិតប្រាកដពីឯកសារដើម។</p></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="trust"><div class="wrap"><ul>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Operating since 2002</li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>100% confidentiality</li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Native-speaker linguists</li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Free revisions</li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Rush assignments available</li>
+</ul></div></div>
+
+<section class="services" id="services"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="eyebrow">Our services</span><h2>Complete language solutions</h2><p>We take care of all your language needs and help you break through every language barrier.</p></div>
+    <a class="btn btn-soft" href="#">View all services</a>
+  </div>
+  <div class="grid">
+    <article class="tile svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7M7.5 5v2M5 11c2.5 0 5-2 6-4M6 7c.8 2.4 3 4 5 4M12 20l4-10 4 10M13.6 17h4.8"/></svg></span><h3>Translating</h3><p>Certified, business and technical translation with editing and proofreading by native linguists included at no extra charge.</p><div class="tags"><span>Certified</span><span>Business</span><span>Technical</span></div></article>
+    <article class="tile svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><h3>Interpreting</h3><p>Simultaneous for conferences, consecutive for workshops and negotiations, escort for delegations and tours.</p><div class="tags"><span>Simultaneous</span><span>Consecutive</span><span>Escort</span></div></article>
+    <article class="tile svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4l10-10-4-4L4 16v4zM13 7l4 4M15 20h5"/></svg></span><h3>Editing & Proofreading</h3><p>Error-free, culturally appropriate and locally relevant. From a single page to large, highly technical projects.</p><div class="tags"><span>Review</span><span>Quality control</span><span>Enhancement</span></div></article>
+    <article class="tile svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h4"/></svg></span><h3>Desktop Publishing</h3><p>Converting translated text into print-ready materials, with layouts that respect Khmer line-breaking and typography.</p><div class="tags"><span>Print-ready</span><span>Bilingual layout</span></div></article>
+    <article class="tile svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h6M15 15h2"/></svg></span><h3>Subtitling</h3><p>More than just image. Timed and translated subtitles that maximize the impact of your video content.</p><div class="tags"><span>Timing</span><span>SRT or burn-in</span></div></article>
+  </div>
+</div></section>
+
+<section class="why" id="why"><div class="wrap"><div class="panel">
+  <div>
+    <span class="eyebrow">Why choose us</span>
+    <h2>Why TS Cambodia?</h2>
+    <p class="intro">A one-stop translation company capable of taking care of all your language needs, with linguists who have practical experience in the fields concerned.</p>
+    <a class="btn btn-gold" href="#">See all reasons</a>
+  </div>
+  <div class="list">
+    <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8z"/></svg></span><div><h3>Quality guaranteed</h3><p>A rigorous quality control process on every project, handled exclusively by native-speaker professionals with specific industry backgrounds.</p></div></div>
+    <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><div><h3>Most cost-effective</h3><p>We meticulously manage the workflow of your project to ensure the highest quality at a competitive rate.</p></div></div>
+    <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Professional services</h3><p>Our linguists are people from the industry who really know the business. Every component is handled professionally and confidentially.</p></div></div>
+  </div>
+</div></div></section>
+
+<section class="process"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">How it works</span><h2>From document to certified delivery</h2></div></div>
+  <div class="line">
+    <div class="step"><span class="dot">1</span><h3>Send your documents</h3><p>Upload or email scans with the language pair, deadline and whether you need certification.</p><span class="t">Any time</span></div>
+    <div class="step"><span class="dot">2</span><h3>Receive a free quote</h3><p>Scope, price and turnaround confirmed. Editing and proofreading are included.</p><span class="t">Business hours</span></div>
+    <div class="step"><span class="dot">3</span><h3>Translation & QC</h3><p>A native linguist with industry background translates. A second linguist reviews.</p><span class="t">Standard or 24h</span></div>
+    <div class="step"><span class="dot">4</span><h3>Certified delivery</h3><p>Stamped translation delivered digitally or at our Phnom Penh office. Free revisions.</p><span class="t">Digital or in person</span></div>
+  </div>
+</div></section>
+
+<section class="clients"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Clients</span><h2>Trusted by leading organizations</h2></div></div>
+  <div class="logos">
+    <div class="tile"><img src="assets/logos/idp-education.jpg" alt="IDP Education"></div>
+    <div class="tile"><img src="assets/logos/advanced-bank-of-asia-limited-aba-bank.jpg" alt="ABA Bank"></div>
+    <div class="tile"><img src="assets/logos/toyota-cambodia.jpg" alt="Toyota Cambodia"></div>
+    <div class="tile"><img src="assets/logos/world-vision-cambodia.jpg" alt="World Vision Cambodia"></div>
+    <div class="tile"><img src="assets/logos/kb-prasac-bank.jpg" alt="KB Prasac Bank"></div>
+    <div class="tile"><img src="assets/logos/daiichi-life-insurance-cambodia-plc.jpg" alt="Dai-ichi Life"></div>
+    <div class="tile"><img src="assets/logos/australian-center-of-education.jpg" alt="Australian Centre for Education"></div>
+    <div class="tile"><img src="assets/logos/cambrew-ltd.jpg" alt="Cambrew"></div>
+    <div class="tile"><img src="assets/logos/khmer-enterprise.jpg" alt="Khmer Enterprise"></div>
+    <div class="tile"><img src="assets/logos/action-aid-international-cambodia.jpg" alt="ActionAid"></div>
+    <div class="tile"><img src="assets/logos/united-language-group-ulg.jpg" alt="United Language Group"></div>
+    <div class="tile"><img src="assets/logos/makalot-garments-cambodia-co-ltd.jpg" alt="Makalot"></div>
+  </div>
+</div></section>
+
+<div class="cta"><div class="wrap"><div class="box">
+  <div><h2>Urgent documents? Our 24-hour rush service is on.</h2><p>Express turnaround delivers certified translations fast, without compromising quality. Available 24/7.</p></div>
+  <div class="actions"><a class="btn btn-blue" href="#contact">Get a rush quote</a><a class="btn btn-soft" href="#">Call (+855) 23 882 883</a></div>
+</div></div></div>
+
+<section class="contact" id="contact"><div class="wrap"><div class="grid">
+  <div class="tile info">
+    <div><span class="eyebrow">Contact</span><h2>Let's talk about your project</h2></div>
+    <p class="i">Customer satisfaction is our utmost key value. For enquiries, feedback or a free quote, please contact us.</p>
+    <div class="row"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Office</b><span>No. 3 (M Floor), St. 259, Sangkat Tuek L'ak 1, Khan Tuol Kouk, Phnom Penh</span></div></div>
+    <div class="row"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><b>(+855) 23 882 883</b><span>012 457 899 / 015 579 679 / 077 579 679</span></div></div>
+    <div class="row"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>info@tscambodia.com</b><span>Recruitment: recruit@tscambodia.com</span></div></div>
+    <div class="row"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Mon – Sat: 8:00 AM – 5:00 PM</b><span>Rush service: 24/7 available</span></div></div>
+  </div>
+  <form class="tile form" onsubmit="event.preventDefault()">
+    <h3>Request a free quote</h3>
+    <div class="r"><div><label for="c-name">Full name</label><input id="c-name" placeholder="Sok Dara"></div><div><label for="c-email">Email</label><input id="c-email" type="email" placeholder="you@company.com"></div></div>
+    <div class="r"><div><label for="c-from">From</label><select id="c-from"><option>English</option><option>Khmer</option><option>Chinese</option><option>Japanese</option><option>Korean</option><option>Thai</option><option>Vietnamese</option><option>French</option></select></div><div><label for="c-to">To</label><select id="c-to"><option>Khmer</option><option>English</option><option>Chinese</option><option>Japanese</option><option>Korean</option><option>Thai</option><option>Vietnamese</option><option>French</option></select></div></div>
+    <div class="r"><div><label for="c-service">Service</label><select id="c-service"><option>Certified translation</option><option>Business translation</option><option>Technical translation</option><option>Interpreting</option><option>Editing & proofreading</option><option>Desktop publishing</option><option>Subtitling</option></select></div><div><label for="c-when">Turnaround</label><select id="c-when"><option>Standard</option><option>24-hour rush</option></select></div></div>
+    <div class="full"><label for="c-msg">Project details</label><textarea id="c-msg" placeholder="Document type, page count, and anything we should know."></textarea></div>
+    <button class="btn btn-blue" type="submit">Send request</button>
+    <p class="note">We reply within business hours. Files stay 100% confidential.</p>
+  </form>
+</div></div></section>
+
+<footer><div class="wrap"><div class="tile">
+  <div class="cols">
+    <div><a class="brand" href="#"><span class="mark">TS</span>TS Cambodia</a><p class="about">Translation Services Cambodia is a leading language service agency with over two decades of proven experience.</p></div>
+    <div><h4>Services</h4><ul><li><a href="#">Translating</a></li><li><a href="#">Interpreting</a></li><li><a href="#">Editing & Proofreading</a></li><li><a href="#">Desktop Publishing</a></li><li><a href="#">Subtitling</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Why Us</a></li><li><a href="#">Specializations</a></li><li><a href="#">FAQ</a></li><li><a href="#">Careers</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Telegram</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© 2026 Translation Services Cambodia</span><span>English · ខ្មែរ</span></div>
+</div></div></footer>
+
+</body>
+</html>
